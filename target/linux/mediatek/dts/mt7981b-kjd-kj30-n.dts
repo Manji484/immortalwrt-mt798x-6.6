@@ -14,7 +14,6 @@
     compatible = "kjd,kj30-n", "mediatek,mt7981";
 
 	aliases {
-		serial0 = &uart0;
 		led-boot = &status_yellow_led;
 		led-failsafe = &status_yellow_led;
 		led-running = &status_blue_led;
@@ -22,49 +21,51 @@
 	};
 
 	chosen {
-		stdout-path = "serial0:115200n8";
+		bootargs = "console=ttyS0,115200n1 loglevel=8  \
+				earlycon=uart8250,mmio32,0x11002000";
 	};
-
+	
 	memory {
-		reg = <0 0x40000000 0 0x10000000>;
-	};
-
-    gpio-leds {
-        compatible = "gpio-leds";
-
-        wan_blue_led: led-0 {
-            label = "blue:wan";
-            gpios = <&pio 8 GPIO_ACTIVE_LOW>;
+                reg = <0 0x40000000 0 0x10000000>;
         };
+		
+	        leds {
+                compatible = "gpio-leds";
 
-        lan_yellow_led: led-1 {
-            label = "yellow:lan";
-            gpios = <&pio 13 GPIO_ACTIVE_LOW>;
-        };
+                wan_blue_led: led-0 {
+                        label = "blue:wan";
+                        gpios = <&pio 8 GPIO_ACTIVE_LOW>;
+                };
 
-        status_blue_led: led-2 {
-            label = "blue:status";
-            gpios = <&pio 4 GPIO_ACTIVE_LOW>;
-        };
+                wan_yellow_led: led-1 {
+                        label = "yellow:wan";
+                        gpios = <&pio 13 GPIO_ACTIVE_LOW>;
+                };
+
+                status_blue_led: led-2 {
+                        label = "blue:status";
+                        gpios = <&pio 4 GPIO_ACTIVE_LOW>;
+                };
                 
-            status_yellow_led: led-3 {
-            label = "yellow:status";
-            gpios = <&pio 9 GPIO_ACTIVE_LOW>;
-        };
-    };
+                status_yellow_led: led-3 {
+                        label = "yellow:status";
+                        gpios = <&pio 9 GPIO_ACTIVE_LOW>;
+                };
 
-    gpio-keys {
-        compatible = "gpio-keys";
-        button-reset {
-            label = "reset";
-            linux,code = <KEY_RESTART>;
-            gpios = <&pio 1 GPIO_ACTIVE_LOW>;
         };
+	
+	        gpio-keys {
+                compatible = "gpio-keys";
+                        button-reset {
+                                label = "reset";
+                                linux,code = <KEY_RESTART>;
+                                gpios = <&pio 1 GPIO_ACTIVE_LOW>;
+                        };
 
-        button-wps {
-            label = "wps";
-            inux,code = <BTN_9>;
-            gpios = <&pio 0 GPIO_ACTIVE_HIGH>;				
+                        button-wps {
+                                label = "wps";
+                                linux,code = <BTN_9>;
+                                gpios = <&pio 0 GPIO_ACTIVE_HIGH>;				
         };
     };
 };
@@ -244,6 +245,41 @@
 };
 
 &pio {
+	i2c_pins: i2c-pins-g0 {
+        mux {
+			function = "i2c";
+			groups = "i2c0_0";
+		};
+	};
+
+	pcm_pins: pcm-pins-g0 {
+		mux {
+			function = "pcm";
+			groups = "pcm";
+		};
+	};
+
+	pwm0_pin: pwm0-pin-g0 {
+		mux {
+			function = "pwm";
+			groups = "pwm0_0";
+		};
+	};
+
+	pwm1_pin: pwm1-pin-g0 {
+		mux {
+			function = "pwm";
+			groups = "pwm1_0";
+		};
+	};
+
+	pwm2_pin: pwm2-pin {
+		mux {
+			function = "pwm";
+			groups = "pwm2";
+		};
+	};
+
 	spi0_flash_pins: spi0-pins {
 		mux {
 			function = "spi";
